@@ -1,9 +1,6 @@
-import React, { useState , useEffect } from 'react';
-import axios from 'axios';
-import { BrowserRouter, Routes, Route, useNavigate , Navigate} from 'react-router-dom';
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Dashboard from './Dashboard/Dashboard';
-axios.defaults.withCredentials = true; 
-axios.defaults.baseURL = 'https://api.yourdomain.com';
 
 export default function Home({ setIsAuthenticated }) {
   const navigate = useNavigate();
