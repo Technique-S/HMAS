@@ -20,7 +20,8 @@ const server = http.createServer(app);
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  'https://hazard-aware.vercel.app' // Live Vercel Frontend
+  'https://hazard-aware.vercel.app',
+  'https://hmas.vercel.app' // Live Vercel Frontend
 ];
 
 // 2. Shared Origin Check Function
