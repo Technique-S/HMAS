@@ -16,7 +16,7 @@ export default function Login({ setIsAuthenticated }) {
     setError('')
 
     try {
-      const response = await axios.post('http://localhost:5000/user/login', { email, password })
+      const response = await axios.post('/user/login', { email, password })
       const { token, user } = response.data
       localStorage.setItem('token', token)
       setIsAuthenticated(true)
