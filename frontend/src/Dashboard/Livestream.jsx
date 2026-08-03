@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import {io} from 'socket.io-client';
 
 // Points to your Express/Socket.io server
-const BACKEND_URL = 'https://hazard-aware.onrender.com' || 'https:localhost:5000';
+const BACKEND_URL = 'https://harm-aware-system.onrender.com' || 'https:localhost:5000';
 
-const socket = io('https://hazard-aware.onrender.com', {
+const socket = io('https://harm-aware-system.onrender.com', {
   path: '/socket.io/',
   withCredentials: true,
   transports: ['polling', 'websocket'], // Let polling perform handshake first
