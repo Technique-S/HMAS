@@ -1,3 +1,5 @@
+const Device = require('../models/device');
+
 const DeviceRegistration = async (req, res) => {
   const { deviceName, macAddress, building, section } = req.body;
 

@@ -4,6 +4,22 @@ const User = require('../models/user')
 const jwt = require('jsonwebtoken')
 const bcryptjs = require('bcrypt')
 
+const refreshCookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: 'none',
+  maxAge: 7 * 24 * 60 * 60 * 1000
+};
+
+const setRefreshCookie = (res, userId) => {
+  const refreshToken = jwt.sign(
+    { userId },
+    process.env.REFRESH_TOKEN_SECRET,
+    { expiresIn: '7d' }
+  );
+  res.cookie('refreshToken', refreshToken, refreshCookieOptions);
+};
+
 const login = async (req, res) => {
   const { email, password } = req.body;
   try {
@@ -15,6 +31,9 @@ const login = async (req, res) => {
 
     // Generate the same 7-day token configuration
     const token = jwt.sign({ userId: user._id }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '7d' });
+
+    // Coherent with /api/auth/refresh: persist the httpOnly refresh cookie
+    setRefreshCookie(res, user._id);
 
     // ESSENTIAL: Send a clean JSON response back to Postman/Browser
     return res.status(200).json({
@@ -41,6 +60,9 @@ const Register = async (req, res) => {
 
     // Generate ONE long-lived token (e.g., 7 days)
     const token = jwt.sign({ userId: newUser._id }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '7d' });
+
+    // Coherent with /api/auth/refresh: persist the httpOnly refresh cookie
+    setRefreshCookie(res, newUser._id);
 
     // ESSENTIAL: Send a clean JSON response back to end the request smoothly
     return res.status(201).json({

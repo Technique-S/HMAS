@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import axios from 'axios'
 import Button from './components/Button'
+import { api } from './api'
 
 const Register = ({ setIsAuthenticated }) => {
   const navigate = useNavigate()
@@ -24,7 +24,7 @@ const Register = ({ setIsAuthenticated }) => {
     }
 
     try {
-      const response = await axios.post('/user/register', {
+      const response = await api.post('/user/register', {
         name,
         email,
         password,
