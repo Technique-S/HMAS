@@ -1,18 +1,18 @@
 const baseClass =
-  'relative w-full py-3 px-6 rounded-lg font-semibold text-base border-none cursor-pointer ' +
-  'transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ' +
+  'relative w-full py-3 px-6 rounded-full font-semibold text-base border-none cursor-pointer ' +
+  'transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] ' +
   'disabled:cursor-not-allowed disabled:opacity-60 ' +
-  'hover:shadow-[0_8px_25px_rgba(0,102,204,0.35)] hover:-translate-y-0.5 ' +
+  'hover:shadow-[0_15px_30px_rgba(255,255,255,0.25)] hover:-translate-y-0.5 hover:scale-[1.03] ' +
   'active:scale-[0.97] active:translate-y-0 ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc]'
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a75ff]'
 
 const primaryClass =
-  'bg-[#0066cc] text-white ' +
-  'hover:bg-[#0052a3] ' +
-  'disabled:bg-[#0066cc]'
+  'bg-[#ffffff] text-[#1a1c1e] ' +
+  'hover:bg-[#f0f2f5] ' +
+  'disabled:bg-[#ffffff]'
 
 const spinnerClass =
-  'inline-block w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin'
+  'inline-block w-5 h-5 border-2 border-[#1a1c1e]/30 border-t-[#1a1c1e] rounded-full animate-spin'
 
 export default function Button({ children, isLoading, disabled, onClick, type = 'submit' }) {
   return (

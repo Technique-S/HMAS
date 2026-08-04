@@ -1,51 +1,63 @@
-import React, { useState , useEffect} from 'react';
-import { BrowserRouter, Routes, Route, useNavigate , Navigate} from 'react-router-dom';
+import { useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './Login';
 import Home from './Home';
 import Register from './Register';
-import axios from 'axios';
+import Landing from './Landing';
+
+function readPersistedUser() {
+  try {
+    const raw = localStorage.getItem('user');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    localStorage.removeItem('user');
+    return null;
+  }
+}
 
 export default function App() {
-  // const navigate = useNavigate();
- const [isAuthenticated, setIsAuthenticated] = useState(false);
- const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(readPersistedUser);
+  const isAuthenticated = Boolean(user);
 
-  // useEffect(() => {
-  //   const token = localStorage.getItem('token');
-    
-  //   if (token) {
-  //     // Token found, send them to the IoT landing home dashboard
-  //     navigate('/home');
-  //   } else {
-  //     // No token, redirect to login
-  //     navigate('/login');
-  //   }
-  //   setCheckingAuth(false);
-  // }, [navigate]);
+  const handleLogin = (loggedInUser) => {
+    setUser(loggedInUser);
+    localStorage.setItem('user', JSON.stringify(loggedInUser));
+  };
 
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setUser(null);
+  };
 
-  // if (loading) {
-  //   return <div>Loading secure session...</div>; // Prevent flash of login screen
-  // }
   return (
     <BrowserRouter>
       <Routes>
-        {/* 1. Login Route: If already logged in, redirect straight to Home */}
-        <Route 
-          path="/login" 
-          element={isAuthenticated ? <Navigate to="/" replace /> : <Login setIsAuthenticated={setIsAuthenticated} />} 
-        />
-        <Route 
-          path="/register" 
-          element={isAuthenticated ? <Home setIsAuthenticated={setIsAuthenticated} /> :<Register setIsAuthenticated={setIsAuthenticated}/>} 
-        />
-        {/* 2. Protected Home Route: If NOT logged in, redirect straight to Login */}
-        <Route 
-          path="/" 
-          element={isAuthenticated ? <Home setIsAuthenticated={setIsAuthenticated} /> : <Navigate to="/login" replace />} 
+        {/* Public landing page */}
+        <Route
+          path="/"
+          element={<Landing isAuthenticated={isAuthenticated} user={user} onLogout={handleLogout} />}
         />
 
-        {/* 3. Catch-all: Redirect any random URL back to home/login */}
+        {/* Login: redirect straight to home if already logged in */}
+        <Route
+          path="/login"
+          element={isAuthenticated ? <Navigate to="/home" replace /> : <Login onLogin={handleLogin} />}
+        />
+
+        {/* Register: redirect straight to home if already logged in */}
+        <Route
+          path="/register"
+          element={isAuthenticated ? <Navigate to="/home" replace /> : <Register onLogin={handleLogin} />}
+        />
+
+        {/* Protected home/dashboard: redirect to login if NOT logged in */}
+        <Route
+          path="/home"
+          element={isAuthenticated ? <Home onLogout={handleLogout} /> : <Navigate to="/login" replace />}
+        />
+
+        {/* Catch-all: redirect any random URL to the landing page */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

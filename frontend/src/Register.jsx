@@ -1,9 +1,9 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import Button from './components/Button'
 import { api } from './api'
 
-const Register = ({ setIsAuthenticated }) => {
+const Register = ({ onLogin }) => {
   const navigate = useNavigate()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -32,9 +32,9 @@ const Register = ({ setIsAuthenticated }) => {
         isVerified: false,
         accountStatus: 'active',
       })
-      const { token } = response.data
+      const { token, user } = response.data
       localStorage.setItem('token', token)
-      setIsAuthenticated(true)
+      onLogin(user)
       navigate('/home', { replace: true })
     } catch (err) {
       const msg = err.response?.data?.message || 'Registration failed. Please try again.'
@@ -45,67 +45,97 @@ const Register = ({ setIsAuthenticated }) => {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900">
+    <div className="auth-backdrop relative flex min-h-screen items-center justify-center p-6 auth-page">
+      <div className="auth-glow" aria-hidden="true" />
+      <div className="auth-glow-second" aria-hidden="true" />
+
       <form
         onSubmit={handleRegister}
-        className="w-full max-w-sm rounded-2xl bg-white/10 p-8 shadow-2xl backdrop-blur-lg border border-white/10"
+        className="auth-card w-full max-w-md rounded-[24px] p-6 sm:p-12"
       >
-        <h2 className="mb-6 text-center text-2xl font-bold text-white">Sign Up</h2>
+        <div className="mb-10 flex flex-col items-center text-center">
+          <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-[#2a75ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+            <i className="fa-solid fa-shield-halved text-2xl"></i>
+          </div>
+          <h2 className="text-2xl font-bold text-white">Create Account</h2>
+          <p className="mt-1 text-sm text-[#b3b7bd]">Sign up for your Harm Aware System account</p>
+        </div>
 
         {error && (
-          <p className="mb-4 rounded-lg bg-red-500/20 px-4 py-2 text-center text-sm text-red-300 border border-red-500/30">
+          <p role="alert" className="auth-error">
             {error}
           </p>
         )}
 
+        <label htmlFor="register-name" className="auth-label">
+          Username
+        </label>
         <input
+          id="register-name"
           type="text"
-          placeholder="Username"
           required
           value={name}
           onChange={e => setName(e.target.value)}
           disabled={isLoading}
-          className="mb-3 w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-white/40 outline-none transition-all duration-200 focus:border-[#0066cc] focus:ring-2 focus:ring-[#0066cc]/30 disabled:opacity-50"
+          autoComplete="name"
+          className="auth-input mb-7"
         />
 
+        <label htmlFor="register-email" className="auth-label">
+          Email Address
+        </label>
         <input
+          id="register-email"
           type="email"
-          placeholder="Email"
           required
           value={email}
           onChange={e => setEmail(e.target.value)}
           disabled={isLoading}
-          className="mb-3 w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-white/40 outline-none transition-all duration-200 focus:border-[#0066cc] focus:ring-2 focus:ring-[#0066cc]/30 disabled:opacity-50"
+          autoComplete="email"
+          className="auth-input mb-7"
         />
 
+        <label htmlFor="register-password" className="auth-label">
+          Password
+        </label>
         <input
+          id="register-password"
           type="password"
-          placeholder="Password"
           required
           value={password}
           onChange={e => setPassword(e.target.value)}
           disabled={isLoading}
-          className="mb-3 w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-white/40 outline-none transition-all duration-200 focus:border-[#0066cc] focus:ring-2 focus:ring-[#0066cc]/30 disabled:opacity-50"
+          autoComplete="new-password"
+          className="auth-input mb-7"
         />
 
+        <label htmlFor="register-confirm" className="auth-label">
+          Confirm Password
+        </label>
         <input
+          id="register-confirm"
           type="password"
-          placeholder="Confirm Password"
           required
           value={confirm}
           onChange={e => setConfirm(e.target.value)}
           disabled={isLoading}
-          className="mb-3 w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-white/40 outline-none transition-all duration-200 focus:border-[#0066cc] focus:ring-2 focus:ring-[#0066cc]/30 disabled:opacity-50"
+          autoComplete="new-password"
+          className="auth-input mb-8"
         />
 
-        <Button isLoading={isLoading}>Submit & Grant Access</Button>
+        <Button isLoading={isLoading}>Create Account</Button>
 
-        <p className="mt-4 text-center text-sm text-white/60">
-          Already have an account?{' '}
-          <Link to="/login" className="font-medium text-[#3b82f6] transition-colors hover:text-[#60a5fa]">
-            Sign in
+        <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
+          <Link to="/" className="text-xs text-[#b3b7bd] transition-colors hover:text-white">
+            <i className="fa-solid fa-arrow-left mr-2"></i>Back to home
           </Link>
-        </p>
+          <p className="text-sm text-[#b3b7bd]">
+            Already have an account?{' '}
+            <Link to="/login" className="font-medium text-[#2a75ff] transition-colors hover:text-[#5b96ff]">
+              Sign in
+            </Link>
+          </p>
+        </div>
       </form>
     </div>
   )

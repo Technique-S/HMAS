@@ -1,1 +1,137 @@
 @import "tailwindcss";
+
+/* Auth design tokens — single source of truth for the auth palette */
+.auth-page {
+  --auth-accent: #2a75ff;
+  --auth-accent-soft: rgba(42, 117, 255, 0.2);
+  --auth-accent-focus: rgba(42, 117, 255, 0.8);
+  --auth-text-muted: #b3b7bd;
+  --auth-border: rgba(255, 255, 255, 0.14);
+  --auth-card-bg: rgba(255, 255, 255, 0.07);
+  --auth-input-bg: rgba(255, 255, 255, 0.06);
+  --auth-input-bg-focus: rgba(255, 255, 255, 0.09);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.auth-backdrop {
+  position: relative;
+  background: radial-gradient(circle at 40% 40%, #3e4145 0%, #282a2d 60%, #1e2022 100%);
+}
+
+.auth-glow,
+.auth-glow-second {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: auth-fade 0.9s ease-out both;
+}
+
+.auth-glow {
+  width: 480px;
+  height: 480px;
+  max-width: 90vw;
+  max-height: 90vw;
+  background: radial-gradient(circle, var(--auth-accent-soft) 0%, transparent 70%);
+  filter: blur(8px);
+}
+
+.auth-glow-second {
+  width: 520px;
+  height: 520px;
+  max-width: 90vw;
+  max-height: 90vw;
+  background: radial-gradient(circle, rgba(120, 130, 145, 0.18) 0%, transparent 68%);
+  filter: blur(9px);
+  animation-duration: 1.1s;
+}
+
+.auth-card {
+  position: relative;
+  background: var(--auth-card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 40px 80px rgba(0, 0, 0, 0.5);
+  padding-bottom: calc(2.5rem + 5vh);
+  animation: auth-rise 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+/* Glass-styled form controls */
+.auth-input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--auth-border);
+  background: var(--auth-input-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: 14px 16px;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.auth-input:focus {
+  border-color: var(--auth-accent-focus);
+  box-shadow: 0 0 0 4px var(--auth-accent-soft);
+  background: var(--auth-input-bg-focus);
+}
+
+.auth-input:disabled {
+  opacity: 0.5;
+}
+
+/* Auth field labels + helper rows */
+.auth-label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--auth-text-muted);
+}
+
+.auth-error {
+  margin-bottom: 32px;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.15);
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #fca5a5;
+}
+
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auth-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-glow,
+  .auth-glow-second,
+  .auth-card {
+    animation: none;
+  }
+}

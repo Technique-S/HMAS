@@ -1,0 +1,343 @@
+:root {
+  --bg-gradient: radial-gradient(circle at 40% 40%, #3e4145 0%, #282a2d 60%, #1e2022 100%);
+  --text-main: #ffffff;
+  --text-muted: #9ba0a6;
+  --accent-blue: #2a75ff;
+  --accent-blue-glow: rgba(42, 117, 255, 0.6);
+  --modal-bg: #1c1e20;
+}
+
+.landing-page *,
+.landing-page *::before,
+.landing-page *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+.landing-page,
+body,
+html {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #18191b;
+  color: var(--text-main);
+}
+
+.landing-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.app-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: 1600px;
+  max-height: 1000px;
+  background: var(--bg-gradient);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .app-container {
+    height: 92vh;
+    width: 95vw;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+.landing-page header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 35px 50px;
+}
+
+.nav-left {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: var(--text-main);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background-color: var(--text-main);
+  border-radius: 50%;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  position: relative;
+  user-select: none;
+}
+
+.user-profile:hover {
+  color: var(--text-main);
+}
+
+.video-container {
+  position: absolute;
+  top: 46%;
+  left: 3%;
+  transform: translateY(-50%);
+  width: 63%;
+  max-width: 840px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.drone-video {
+  width: 100%;
+  height: auto;
+  transform: scaleX(-1);
+  mix-blend-mode: screen;
+}
+
+.hero-content {
+  position: absolute;
+  top: 28%;
+  right: 9%;
+  z-index: 5;
+  max-width: 440px;
+  text-align: left;
+}
+
+.hero-title {
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+  color: var(--text-main);
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.hero-description {
+  font-size: 15.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 35px;
+  font-weight: 400;
+  max-width: 380px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #1a1c1e;
+  border: none;
+  padding: 14px 38px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  user-select: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(255, 255, 255, 0.25);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.user-menu {
+  position: absolute;
+  top: 85px;
+  right: 50px;
+  width: 200px;
+  background: rgba(30, 32, 35, 0.95);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 20;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.user-menu.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.user-menu-item {
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.user-menu-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .landing-page header {
+    padding: 25px 25px;
+  }
+  .app-container {
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+  .video-container {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 80%;
+    margin: 100px auto 20px auto;
+    max-width: 400px;
+  }
+  .hero-content {
+    position: relative;
+    top: 0;
+    right: 0;
+    left: 0;
+    transform: none;
+    margin: 0 auto 50px auto;
+    max-width: none;
+    text-align: center;
+  }
+  .hero-title {
+    font-size: 42px;
+  }
+  .hero-description {
+    margin: 0 auto 25px auto;
+  }
+  .drone-section {
+    padding: 60px 24px 80px;
+  }
+  .drone-scene {
+    height: 320px;
+  }
+}
+
+.drone-section {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 90px 24px 110px;
+  background: radial-gradient(circle at 50% 20%, #24262a 0%, #18191b 72%);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.drone-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 14px;
+}
+
+.drone-heading {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.drone-copy {
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+.drone-scene {
+  position: relative;
+  width: min(520px, 92vw);
+  height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.drone-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.drone-loader {
+  width: min(520px, 92vw);
+  height: 420px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 40%, #222428 0%, #15161a 70%);
+}
