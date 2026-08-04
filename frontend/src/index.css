@@ -16,6 +16,8 @@
 .auth-backdrop {
   position: relative;
   background: radial-gradient(circle at 40% 40%, #3e4145 0%, #282a2d 60%, #1e2022 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .auth-glow,
@@ -133,5 +135,23 @@
   .auth-glow-second,
   .auth-card {
     animation: none;
+  }
+}
+
+/* Auth touch targets (≥44px hit area) */
+.auth-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Short viewports (mobile landscape / keyboard open): avoid clipping */
+@media (max-height: 640px) {
+  .auth-card {
+    padding: 1.5rem;
+  }
+  .auth-backdrop {
+    align-items: flex-start;
+    overflow-y: auto;
   }
 }

@@ -44,12 +44,12 @@ function Dashboard() {
   }, []); // Empty dependency array means this runs exactly once on mount
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-8 flex flex-col items-center">
+    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 pt-20 sm:p-8 sm:pt-8 flex flex-col items-center">
       <div className="w-full max-w-4xl">
         
         {/* Header */}
         <header className="mb-8 border-b border-slate-800 pb-4">
-          <h1 className="text-3xl font-extrabold tracking-tight text-cyan-400">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-cyan-400">
             HARM-AWARE GATEWAY
           </h1>
           <p className="text-sm mt-1 text-slate-400">

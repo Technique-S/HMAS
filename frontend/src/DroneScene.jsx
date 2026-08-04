@@ -117,13 +117,14 @@ export default function DroneScene() {
     if (!mount) return undefined;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.matchMedia('(max-width: 900px)').matches;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
     camera.position.set(0, 1.5, 3.6);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     mount.appendChild(renderer.domElement);
@@ -186,9 +187,11 @@ export default function DroneScene() {
 
     const clock = new THREE.Clock();
     let frame = 0;
+    let running = false;
 
-    const animate = () => {
-      frame = requestAnimationFrame(animate);
+    const step = () => {
+      if (!running) return;
+      frame = requestAnimationFrame(step);
       const t = clock.getElapsedTime();
       group.position.y = 1.9 + Math.sin(t * 1.2) * 0.06;
       group.rotation.y = Math.sin(t * 0.35) * 0.06;
@@ -196,14 +199,27 @@ export default function DroneScene() {
       renderer.render(scene, camera);
     };
 
+    let visibilityObserver = null;
     if (reduced) {
       renderer.render(scene, camera);
     } else {
-      animate();
+      visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          running = entry.isIntersecting;
+          if (running) {
+            clock.getDelta();
+            step();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      visibilityObserver.observe(mount);
     }
 
     return () => {
+      running = false;
       cancelAnimationFrame(frame);
+      if (visibilityObserver) visibilityObserver.disconnect();
       observer.disconnect();
       renderer.dispose();
       if (renderer.domElement.parentNode === mount) {

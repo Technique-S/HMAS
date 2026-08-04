@@ -17,10 +17,11 @@ export default function Home({ onLogout }) {
     <div style={{ textAlign: 'center' }}>
       <button
         onClick={() => navigate('/')}
-        className="fixed top-4 left-4 z-50 inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2 text-sm font-medium text-slate-300 backdrop-blur transition-colors hover:border-slate-700 hover:text-white"
+        aria-label="Back to home"
+        className="fixed top-4 left-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 backdrop-blur transition-colors hover:border-slate-700 hover:text-white sm:h-auto sm:w-auto sm:gap-2 sm:px-3 sm:py-2"
       >
         <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        Back
+        <span className="hidden sm:inline">Back</span>
       </button>
       <Dashboard />
     </div>
